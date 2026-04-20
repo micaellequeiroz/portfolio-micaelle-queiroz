@@ -220,4 +220,69 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
+  /* =================================================================
+     5. EASTER EGG DOS GATOS
+     3 cliques na palavra "gatos" revelam fotos dos gatos da Micaelle,
+     conectadas visualmente à foto principal.
+     1 clique em qualquer lugar esconde o easter egg.
+     ================================================================= */
+
+  const palavraGatos = document.getElementById('palavraGatos');
+  const gatosEasterEgg = document.getElementById('gatosEasterEgg');
+
+  // Contador de cliques na palavra
+  let contadorCliques = 0;
+  let timeoutReset;
+
+  palavraGatos.addEventListener('click', function(evento) {
+    /*
+      Se os gatos já estão visíveis, um clique na palavra esconde
+      (atende ao requisito: "basta clicar uma vez pra esconder").
+      evento.stopPropagation() impede que o clique suba pro document
+      e acabe disparando a regra de "clique em qualquer lugar esconde".
+    */
+    if (gatosEasterEgg.classList.contains('ativo')) {
+      gatosEasterEgg.classList.remove('ativo');
+      contadorCliques = 0;
+      evento.stopPropagation();
+      return;
+    }
+
+    contadorCliques++;
+
+    /*
+      Se o usuário clicar 1 vez e parar, reseta o contador
+      depois de 1 segundo. Isso evita que cliques dispersos no tempo
+      sejam acumulados pra sempre.
+    */
+    clearTimeout(timeoutReset);
+    timeoutReset = setTimeout(function() {
+      contadorCliques = 0;
+    }, 1000);
+
+    // No segundo clique dentro do intervalo, revela os gatos
+    if (contadorCliques >= 2) {
+      gatosEasterEgg.classList.add('ativo');
+      contadorCliques = 0;
+      evento.stopPropagation();
+    }
+  });
+  /*
+    Clique em qualquer lugar do documento esconde o easter egg,
+    desde que ele esteja visível.
+  */
+  document.addEventListener('click', function(evento) {
+    // Só atua se os gatos estão visíveis
+    if (!gatosEasterEgg.classList.contains('ativo')) {
+      return;
+    }
+
+    // Se o clique foi na própria palavra "gatos", o handler dela cuida
+    if (evento.target === palavraGatos) {
+      return;
+    }
+
+    // Esconde o easter egg
+    gatosEasterEgg.classList.remove('ativo');
+  });
 }); // fim do DOMContentLoaded

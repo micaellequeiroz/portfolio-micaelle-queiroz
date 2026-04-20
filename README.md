@@ -45,6 +45,10 @@ portfolio-micaelle-queiroz/
 
 Basta abrir o arquivo `index.html` em qualquer navegador moderno. Nenhuma dependência ou servidor é necessário.
 
+## Acesso ao site
+
+https://micaellequeiroz.github.io/portfolio-micaelle-queiroz/
+
 ## Autora
 
 **Micaelle de Souza Queiroz**

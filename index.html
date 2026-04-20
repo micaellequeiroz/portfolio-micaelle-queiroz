@@ -63,19 +63,58 @@
         <h1>Olá, eu sou a Micaelle</h1>
         <p class="subtitulo">Desenvolvedora Full-Stack</p>
 
-        <div class="sobre-conteudo">
-          <p>
-            Desenvolvedora Full-Stack com mais de 4 anos de experiência em aplicações web
-            e automação empresarial. Atuo no back-end com Python e NestJS, e no front-end
-            com Angular e React.js, construindo soluções que unem usabilidade, performance
-            e bom senso técnico.
-          </p>
+        <!-- Layout de 3 colunas: texto profissional | foto | texto pessoal -->
+        <div class="sobre-grid">
 
-          <p>
-            Fora do código, já pratiquei boxe e jiu-jitsu, toco violão e um pouco de teclado,
-            e canto para o meu público mais fiel — meus gatos. Atualmente estou fazendo aula
-            de teatro, que tem me ajudado a exercitar presença e improviso fora da tela.
-          </p>
+          <!-- Coluna 1: apresentação profissional -->
+          <div class="sobre-texto">
+            <p>
+              Desenvolvedora Full-Stack com mais de 4 anos de experiência em aplicações web
+              e automação empresarial. Atuo no back-end com Python e NestJS, e no front-end
+              com Angular e React.js, construindo soluções que unem usabilidade, performance
+              e bom senso técnico.
+            </p>
+          </div>
+
+          <!-- Coluna 2: foto central + easter egg dos gatos -->
+          <div class="sobre-foto-wrapper">
+            <!-- Foto principal circular -->
+            <div class="foto-principal">
+              <img src="img/bio.JPG" alt="Foto de Micaelle Queiroz">
+            </div>
+
+            <!--
+              Container dos gatinhos — começa oculto.
+              Fica visível só quando a classe .ativo for adicionada via JavaScript,
+              após 3 cliques na palavra "gatos".
+            -->
+            <div class="gatos-easter-egg" id="gatosEasterEgg">
+              <!-- Linhas SVG conectando a foto principal aos gatos -->
+              <svg class="gatos-linhas" viewBox="0 0 200 80" aria-hidden="true">
+                <line x1="100" y1="0" x2="75" y2="70" stroke="currentColor" stroke-width="2"/>
+                <line x1="100" y1="0" x2="125" y2="70" stroke="currentColor" stroke-width="2"/>
+              </svg>
+
+              <div class="gatos-container">
+                <div class="foto-gato">
+                  <img src="img/genevieve.jpg" alt="Primeiro gato da Micaelle">
+                </div>
+                <div class="foto-gato">
+                  <img src="img/cheetos.jpg" alt="Segundo gato da Micaelle">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna 3: texto pessoal com easter egg -->
+          <div class="sobre-texto">
+            <p>
+              Fora do código, já pratiquei boxe e jiu-jitsu, toco violão e um pouco de teclado,
+              e canto para o meu público mais fiel — meus <span class="easter-egg-palavra" id="palavraGatos">gatos</span>.
+              Atualmente estou fazendo aulas de teatro, que tem me ajudado a exercitar presença e ganhar confiança tanto em situações pessoais quanto profissionais.
+            </p>
+          </div>
+
         </div>
       </div>
     </section>
@@ -109,8 +148,9 @@
         <!-- Idiomas -->
         <h3 class="subtitulo-secao">Idiomas</h3>
         <ul class="idiomas-lista">
-          <li><strong>Português:</strong> nativo</li>
-          <li><strong>Inglês:</strong> avançado em compreensão, leitura e escrita &middot; intermediário na fala</li>
+          <li><strong>Português:</strong> nativo.</li>
+          <li><strong>Inglês:</strong> avançado em compreensão, leitura, escrita e intermediário na fala.</li>
+          <li><strong>Alemão:</strong> básico em compreensão, leitura, escrita e fala.</li>
         </ul>
       </div>
     </section>
@@ -185,7 +225,7 @@
               <li>JavaScript</li>
             </ul>
             <!-- Link para o repositório — vamos preencher depois de criar no GitHub -->
-            <a href="#" class="projeto-link" id="linkRepositorio">Ver repositório →</a>
+            <a href="https://github.com/micaellequeiroz/portfolio-micaelle-queiroz" target="_blank" rel="noopener noreferrer" class="projeto-link" id="linkRepositorio">Ver no GitHub →</a>
           </article>
 
           <!-- Card 5: DIO Lab Open Source -->
