@@ -1,0 +1,657 @@
+/* =================================================================
+   PORTFÓLIO - MICAELLE DE SOUZA QUEIROZ
+   Folha de estilos principal
+   Escrito em CSS3 puro, sem frameworks
+   Paleta: preto + lilás + amarelo
+   ================================================================= */
+
+
+/* =================================================================
+   1. RESET E VARIÁVEIS GLOBAIS
+   ================================================================= */
+
+/* Reset simples: zera margens, paddings e define box-sizing */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Variáveis CSS: definidas em :root para serem acessíveis em todo o documento */
+:root {
+  /* Cores principais — tema claro */
+  --cor-fundo: #FAFAFA;             /* branco quebrado, menos cansativo que branco puro */
+  --cor-fundo-secundario: #F0EBF7;  /* lilás lavado pra alternância de seções */
+  --cor-creme: #FAF3E0;
+  --cor-superficie: #FFFFFF;        /* branco puro pros cards */
+  --cor-borda: #E5E5E5;             /* cinza bem claro pra divisórias */
+  --cor-texto: #1A1A1A;             /* quase preto, alto contraste */
+  --cor-texto-suave: #6B7280;       /* cinza médio pra textos secundários */
+
+  /* Cores de destaque — recalibradas pra fundo claro */
+  --cor-lilas: #7E22CE;             /* lilás mais escuro pra contrastar com branco */
+  --cor-lilas-claro: #A855F7;       /* lilás médio pra detalhes */
+  --cor-lilas-escuro: #581C87;      /* lilás muito escuro pras tags */
+  --cor-amarelo: #F59E0B;           /* âmbar/dourado no lugar do amarelo puro */
+
+  /* Cores de estado */
+  --cor-erro: #DC2626;              /* vermelho mais escuro pra legibilidade */
+  --cor-sucesso: #16A34A;           /* verde mais escuro pra legibilidade */
+
+  /* Tipografia */
+  --fonte-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --fonte-titulo: 'Georgia', 'Times New Roman', serif;
+
+  /* Espaçamentos e medidas */
+  --largura-maxima: 1100px;
+  --altura-cabecalho: 70px;
+  --raio-borda: 8px;
+  --transicao: 0.3s ease;
+}
+
+
+/* =================================================================
+   2. ESTILOS BASE DO DOCUMENTO
+   ================================================================= */
+
+html {
+  scroll-behavior: smooth; /* Rolagem suave ao clicar nas âncoras do menu */
+  scroll-padding-top: var(--altura-cabecalho); /* Compensa o cabeçalho fixo */
+}
+
+body {
+  font-family: var(--fonte-principal);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased; /* Fontes mais suaves no macOS/iOS */
+}
+
+/* Container genérico para limitar largura do conteúdo */
+.container {
+  max-width: var(--largura-maxima);
+  margin: 0 auto; /* centraliza horizontalmente */
+  padding: 0 1.5rem;
+}
+
+/* Títulos com fonte diferenciada para hierarquia visual */
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: var(--cor-texto);
+}
+
+h2 {
+  font-size: 2rem;
+  color: var(--cor-lilas);
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: inline-block;
+}
+
+/* Barrinha amarela sob os H2 — detalhe visual que reforça a paleta */
+h2::after {
+  content: '';
+  display: block;
+  width: 50%;
+  height: 3px;
+  background-color: var(--cor-amarelo);
+  margin-top: 0.5rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  color: var(--cor-texto);
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--cor-lilas-claro);
+  text-decoration: none;
+  transition: color var(--transicao);
+}
+
+a:hover {
+  color: var(--cor-amarelo);
+}
+
+
+/* =================================================================
+   3. CABEÇALHO E MENU DE NAVEGAÇÃO
+   ================================================================= */
+
+.cabecalho {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--altura-cabecalho);
+  background-color: rgba(88, 28, 135, 0.97);    /* lilás escuro com leve transparência */
+  backdrop-filter: blur(10px);
+  border-bottom: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);    /* sombra mais pronunciada pra separar do conteúdo */
+  z-index: 1000;
+}
+
+.cabecalho-conteudo {
+  max-width: var(--largura-maxima);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo/monograma "MQ" */
+.logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: #FDE047;                                /* amarelo vibrante sobre lilás escuro */
+  letter-spacing: 2px;
+  transition: color var(--transicao);
+}
+
+.logo:hover {
+  color: #FFFFFF;
+}
+
+/* Menu de navegação (desktop) */
+.nav-principal ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-principal a {
+  color: #F5F5F5;                                /* branco quebrado sobre lilás escuro */
+  font-weight: 500;
+  padding: 0.5rem 0;
+  position: relative;
+}
+
+/* Efeito de linha embaixo do link no hover */
+.nav-principal a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--cor-amarelo);
+  transition: width var(--transicao);
+}
+
+.nav-principal a:hover::after {
+  width: 100%;
+}
+
+.nav-principal a:hover {
+  color: #FDE047;                                /* amarelo no hover pra contrastar */
+}
+
+/* Botão hambúrguer (visível só em mobile) */
+.menu-toggle {
+  display: none; /* escondido por padrão no desktop */
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 30px;
+  height: 24px;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: #FDE047;                     /* amarelo pra destacar sobre lilás escuro */
+  border-radius: 2px;
+  transition: transform var(--transicao), opacity var(--transicao);
+}
+
+
+/* =================================================================
+   4. SEÇÕES — ESTILOS COMUNS
+   ================================================================= */
+
+.secao {
+  padding: 6rem 0 4rem; /* espaço extra no topo pra não ficar atrás do cabeçalho fixo */
+  min-height: 100vh; /* cada seção ocupa pelo menos a tela inteira */
+  display: flex;
+  align-items: center;
+}
+
+/* Alternância de cor de fundo entre seções cria ritmo visual */
+/* Alternância de cor de fundo entre seções cria ritmo visual de 4 atos */
+.secao-sobre {
+  background-color: var(--cor-creme);           /* creme acolhedor pra apresentação */
+}
+
+.secao-formacao,
+.secao-contato {
+  background-color: var(--cor-fundo-secundario);
+}
+/* Portfólio fica no fundo principal (branco quebrado) — cria alternância */
+
+.secao-intro {
+  color: var(--cor-texto-suave);
+  margin-bottom: 2rem;
+  max-width: 700px;
+}
+
+.subtitulo-secao {
+  margin-top: 2.5rem;
+  color: var(--cor-lilas-claro);
+}
+
+
+/* =================================================================
+   5. SEÇÃO SOBRE MIM
+   ================================================================= */
+
+.secao-sobre .subtitulo {
+  font-size: 1.25rem;
+  color: var(--cor-lilas);
+  margin-bottom: 2rem;
+  font-weight: 400;
+}
+
+.sobre-conteudo {
+  max-width: 700px;
+  font-size: 1.05rem;
+}
+
+
+/* =================================================================
+   6. SEÇÃO FORMAÇÃO
+   ================================================================= */
+
+.formacao-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.formacao-item {
+  background-color: var(--cor-superficie);
+  border-left: 4px solid var(--cor-lilas);
+  padding: 1.5rem;
+  border-radius: var(--raio-borda);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform var(--transicao), border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.formacao-item:hover {
+  transform: translateX(5px);
+  border-left-color: var(--cor-amarelo);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.formacao-item .instituicao {
+  color: var(--cor-lilas-claro);
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.formacao-item .periodo {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.idiomas-lista {
+  list-style: none;
+}
+
+.idiomas-lista li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.idiomas-lista li:last-child {
+  border-bottom: none;
+}
+
+
+/* =================================================================
+   7. SEÇÃO PORTFÓLIO
+   ================================================================= */
+
+.projetos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.projeto-card {
+  position: relative;                            /* necessário pro stretched link funcionar */
+  background-color: var(--cor-superficie);
+  padding: 1.5rem;
+  border-radius: var(--raio-borda);
+  border-top: 4px solid var(--cor-lilas);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.projeto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(126, 34, 206, 0.15);  /* sombra lilás mais pronunciada no hover */
+}
+
+.projeto-card h3 {
+  color: var(--cor-amarelo);
+  margin-bottom: 0.25rem;
+  transition: color var(--transicao);            /* transição suave de cor */
+}
+
+.projeto-card .projeto-empresa {
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+/* Tags de tecnologia */
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto; /* empurra as tags pro final do card, alinhando todos */
+  padding-top: 1rem;
+}
+
+.tags li {
+  background-color: var(--cor-lilas-escuro);
+  color: #FFFFFF;                               /* texto branco sobre lilás escuro */
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.projeto-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--cor-amarelo);
+  font-weight: 500;
+}
+
+
+/* =================================================================
+   8. SEÇÃO CONTATO E FORMULÁRIO
+   ================================================================= */
+
+.form-contato {
+  max-width: 600px;
+  margin-bottom: 2rem;
+}
+
+.campo {
+  margin-bottom: 1.25rem;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--cor-lilas-claro);
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: var(--cor-superficie);
+  border: 2px solid var(--cor-borda);           /* borda visível em vez de transparente */
+  border-radius: var(--raio-borda);
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--cor-lilas);
+  box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.15); /* "halo" lilás sutil ao focar */
+}
+
+.campo textarea {
+  resize: vertical; /* usuário pode redimensionar verticalmente, mas não horizontalmente */
+  min-height: 100px;
+}
+
+/* Estilo quando o campo está com erro — classe adicionada via JavaScript */
+.campo.com-erro input,
+.campo.com-erro textarea {
+  border-color: var(--cor-erro);
+}
+
+.mensagem-erro {
+  display: block;
+  color: var(--cor-erro);
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  min-height: 1.2em; /* reserva espaço pra evitar que o layout "pule" ao aparecer o erro */
+}
+
+.botao-enviar {
+  background-color: var(--cor-amarelo);
+  color: #FFFFFF;                                /* branco sobre âmbar tem contraste ótimo */
+  border: none;
+  padding: 0.85rem 2rem;
+  border-radius: var(--raio-borda);
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color var(--transicao), transform var(--transicao);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25); /* sombra âmbar sutil */
+}
+
+.botao-enviar:hover {
+  background-color: var(--cor-lilas);             /* no hover muda pra lilás */
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(126, 34, 206, 0.25);
+}
+
+.botao-enviar:active {
+  transform: translateY(0);
+}
+
+.mensagem-sucesso {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #DCFCE7;                    /* verde claro sólido no lugar do translúcido */
+  border-left: 4px solid var(--cor-sucesso);
+  border-radius: var(--raio-borda);
+  color: #15803D;                               /* verde escuro pra texto legível */
+  font-weight: 500;
+}
+
+.contato-direto {
+  padding-top: 2rem;
+  border-top: 1px solid var(--cor-borda);
+  color: var(--cor-texto-suave);
+}
+
+.contato-direto strong {
+  color: var(--cor-lilas-claro);
+}
+
+
+/* =================================================================
+   9. RODAPÉ
+   ================================================================= */
+
+.rodape {
+  background-color: var(--cor-lilas-escuro);
+  padding: 2rem 0;
+  border-top: none;
+  text-align: center;
+  color: #F5F5F5;                                /* texto claro sobre fundo lilás escuro */
+  font-size: 0.9rem;
+}
+
+.rodape .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.redes-sociais {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.redes-sociais a {
+  color: #FDE047;                                /* amarelo vibrante pra destacar sobre lilás escuro */
+  font-weight: 500;
+}
+
+.redes-sociais a:hover {
+  color: #FFFFFF;
+}
+
+
+/* =================================================================
+   10. RESPONSIVIDADE — MOBILE
+   Ajustes pra telas menores que 768px (tablets e celulares)
+   ================================================================= */
+
+@media (max-width: 768px) {
+
+  /* Mostra o botão hambúrguer e transforma em menu vertical */
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-principal {
+    position: absolute;
+    top: var(--altura-cabecalho);
+    left: 0;
+    width: 100%;
+    background-color: var(--cor-lilas-escuro);    /* mesma cor do cabeçalho pra continuidade */
+    border-bottom: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transicao);
+  }
+
+  /* Classe .aberto adicionada via JavaScript abre o menu */
+  .nav-principal.aberto {
+    max-height: 400px;
+  }
+
+  .nav-principal ul {
+    flex-direction: column;
+    padding: 1rem 1.5rem;
+    gap: 0.5rem;
+  }
+
+  .nav-principal a {
+    display: block;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15); /* divisória branca translúcida */
+  }
+
+  /* Títulos menores em mobile */
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .secao {
+    padding: 5rem 0 3rem;
+    min-height: auto; /* libera a altura mínima no mobile */
+  }
+
+  .rodape .container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
+/* Ajustes extras pra telas muito pequenas (até 480px) */
+@media (max-width: 480px) {
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .projetos-grid {
+    grid-template-columns: 1fr; /* um card por linha */
+  }
+}
+
+/* =================================================================
+   11. LINK ATIVO DO MENU (controlado via JavaScript)
+   ================================================================= */
+
+.nav-principal a.ativo {
+  color: #FDE047;
+}
+
+.nav-principal a.ativo::after {
+  width: 100%;
+  background-color: var(--cor-amarelo);
+}
+
+
+/* =================================================================
+   12. TÉCNICA "STRETCHED LINK" — CARDS INTEIROS CLICÁVEIS
+   O ::after do link se estica pra cobrir o card inteiro.
+   O card precisa ter position: relative (já tem).
+   O link NÃO pode ter position relative, pra que o ::after
+   se posicione em relação ao card, não em relação ao próprio link.
+   ================================================================= */
+
+.projeto-card-com-link {
+  cursor: pointer;
+}
+
+/* A camada invisível que cobre o card todo */
+.projeto-card-com-link .projeto-link::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+/* Hover no card: título e link mudam juntos pra feedback visual */
+.projeto-card-com-link:hover h3 {
+  color: var(--cor-lilas);
+}
+
+.projeto-card-com-link:hover .projeto-link {
+  color: var(--cor-lilas);
+  font-weight: 600;
+}

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<!--
+  Portfólio Pessoal - Micaelle de Souza Queiroz
+  Desenvolvido em HTML5, CSS3 e JavaScript puros (sem frameworks)
+  Atividade Prática - Fundamentos da Programação Web - UNINTER
+-->
+<html lang="pt-br">
+
+<head>
+  <!-- Metadados básicos -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio profissional de Micaelle de Souza Queiroz, desenvolvedora Full-Stack.">
+  <meta name="author" content="Micaelle de Souza Queiroz">
+
+  <!-- Título que aparece na aba do navegador -->
+  <title>Micaelle Queiroz | Desenvolvedora Full-Stack</title>
+
+  <!-- Ligação com a folha de estilos externa -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ============================================= -->
+  <!-- CABEÇALHO FIXO COM MENU DE NAVEGAÇÃO          -->
+  <!-- Aparece em todas as "seções" da single-page   -->
+  <!-- ============================================= -->
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+
+      <!-- Logo/monograma no canto esquerdo -->
+      <a href="#sobre" class="logo">MQ</a>
+
+      <!-- Botão de menu hambúrguer (aparece só em telas pequenas via CSS) -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navegação principal com âncoras para as seções -->
+      <nav class="nav-principal" id="navPrincipal">
+        <ul>
+          <li><a href="#sobre">Sobre mim</a></li>
+          <li><a href="#formacao">Formação</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ============================================= -->
+  <!-- CONTEÚDO PRINCIPAL                            -->
+  <!-- ============================================= -->
+  <main>
+
+    <!-- ========== SEÇÃO 1: SOBRE MIM ========== -->
+    <section id="sobre" class="secao secao-sobre">
+      <div class="container">
+        <h1>Olá, eu sou a Micaelle</h1>
+        <p class="subtitulo">Desenvolvedora Full-Stack</p>
+
+        <div class="sobre-conteudo">
+          <p>
+            Desenvolvedora Full-Stack com mais de 4 anos de experiência em aplicações web
+            e automação empresarial. Atuo no back-end com Python e NestJS, e no front-end
+            com Angular e React.js, construindo soluções que unem usabilidade, performance
+            e bom senso técnico.
+          </p>
+
+          <p>
+            Fora do código, já pratiquei boxe e jiu-jitsu, toco violão e um pouco de teclado,
+            e canto para o meu público mais fiel — meus gatos. Atualmente estou fazendo aula
+            de teatro, que tem me ajudado a exercitar presença e improviso fora da tela.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SEÇÃO 2: FORMAÇÃO ========== -->
+    <section id="formacao" class="secao secao-formacao">
+      <div class="container">
+        <h2>Formação</h2>
+
+        <!-- Lista de formações acadêmicas -->
+        <div class="formacao-lista">
+
+          <article class="formacao-item">
+            <h3>Bacharelado em Engenharia de Software</h3>
+            <p class="instituicao">Centro Universitário UNINTER</p>
+            <p class="periodo">Em andamento &middot; Modalidade a distância</p>
+          </article>
+
+          <article class="formacao-item">
+            <h3>Certificação em Desenvolvimento de Software</h3>
+            <p class="instituicao">Centro Educacional FUCAPI — Itacoatiara, AM</p>
+            <p class="periodo">Abril de 2015 – Fevereiro de 2017</p>
+            <p>
+              Programa intensivo de formação de desenvolvedores de software, com foco
+              no mercado de tecnologia do Amazonas.
+            </p>
+          </article>
+
+        </div>
+
+        <!-- Idiomas -->
+        <h3 class="subtitulo-secao">Idiomas</h3>
+        <ul class="idiomas-lista">
+          <li><strong>Português:</strong> nativo</li>
+          <li><strong>Inglês:</strong> avançado em compreensão, leitura e escrita &middot; intermediário na fala</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== SEÇÃO 3: PORTFÓLIO ========== -->
+    <section id="portfolio" class="secao secao-portfolio">
+      <div class="container">
+        <h2>Portfólio</h2>
+        <p class="secao-intro">
+          Alguns dos projetos e cases em que atuei profissionalmente. Parte do trabalho
+          envolve código proprietário e por isso é apresentada aqui em formato resumido.
+        </p>
+
+        <div class="projetos-grid">
+
+          <!-- Card 1: Chatbot WhatsApp -->
+          <article class="projeto-card">
+            <h3>Automação de atendimento via WhatsApp</h3>
+            <p class="projeto-empresa">Soft Live Serviços de Informação</p>
+            <p>
+              Desenvolvimento e integração de chatbots conectados a sistemas internos
+              para otimizar fluxos de comunicação e processos operacionais.
+            </p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>NestJS</li>
+              <li>APIs REST</li>
+            </ul>
+          </article>
+
+          <!-- Card 2: Automação de processos -->
+          <article class="projeto-card">
+            <h3>Automação de processos empresariais</h3>
+            <p class="projeto-empresa">Soft Live Serviços de Informação</p>
+            <p>
+              Soluções customizadas para automação de rotinas internas, alinhadas
+              às necessidades de negócio dos clientes.
+            </p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>Integrações</li>
+              <li>Bancos de dados</li>
+            </ul>
+          </article>
+
+          <!-- Card 3: Desenvolvimento front-end -->
+          <article class="projeto-card">
+            <h3>Features em plataformas web</h3>
+            <p class="projeto-empresa">Soft Live Serviços de Informação</p>
+            <p>
+              Desenvolvimento e evolução de funcionalidades em projetos existentes,
+              com foco em usabilidade, performance e experiência do usuário.
+            </p>
+            <ul class="tags">
+              <li>Angular</li>
+              <li>React.js</li>
+              <li>UX</li>
+            </ul>
+          </article>
+
+          <!-- Card 4: Este próprio portfólio -->
+          <article class="projeto-card projeto-card-com-link">
+            <h3>Este portfólio</h3>
+            <p class="projeto-empresa">Projeto acadêmico — UNINTER</p>
+            <p>
+              Site desenvolvido em HTML5, CSS3 e JavaScript puros, sem frameworks,
+              como atividade prática de Fundamentos da Programação Web.
+            </p>
+            <ul class="tags">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+            </ul>
+            <!-- Link para o repositório — vamos preencher depois de criar no GitHub -->
+            <a href="#" class="projeto-link" id="linkRepositorio">Ver repositório →</a>
+          </article>
+
+          <!-- Card 5: DIO Lab Open Source -->
+          <article class="projeto-card projeto-card-com-link">
+            <h3>Contribuição Open Source</h3>
+            <p class="projeto-empresa">Digital Innovation One — Lab de Open Source</p>
+            <p>
+              Fork e contribuição no lab "Contribuindo em um Projeto Open Source no GitHub"
+              da DIO, aprofundando fluxo de pull requests, forks e boas práticas de
+              colaboração em projetos abertos.
+            </p>
+            <ul class="tags">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>Open Source</li>
+            </ul>
+            <a href="https://github.com/micaellequeiroz/dio-lab-open-source" target="_blank" rel="noopener noreferrer" class="projeto-link">Ver no GitHub →</a>
+          </article>
+
+          <!-- Card 6: Minicurso PHP + PDO + MySQL -->
+          <article class="projeto-card projeto-card-com-link">
+            <h3>Minicurso PHP, PDO e MySQL</h3>
+            <p class="projeto-empresa">Semana Nacional de Ciência e Tecnologia — ICET/UFAM (2019)</p>
+            <p>
+              Material do minicurso que ministrei na SNCT 2019, abordando os três tipos
+              de conexão entre PHP e MySQL. Projeto com foco educacional e compartilhamento
+              de conhecimento técnico.
+            </p>
+            <ul class="tags">
+              <li>PHP</li>
+              <li>MySQL</li>
+              <li>PDO</li>
+            </ul>
+            <a href="https://gitlab.com/micaellequeiroz/minicurso-php-pdo-mysql" target="_blank" rel="noopener noreferrer" class="projeto-link">Ver no GitLab →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SEÇÃO 4: CONTATO ========== -->
+    <section id="contato" class="secao secao-contato">
+      <div class="container">
+        <h2>Contato</h2>
+        <p class="secao-intro">
+          Quer conversar sobre um projeto, oportunidade ou simplesmente trocar ideia
+          sobre tecnologia? Manda mensagem.
+        </p>
+
+        <!--
+          Formulário de contato.
+          A validação é feita em JavaScript (script.js).
+          O atributo novalidate desativa a validação padrão do HTML
+          para forçar o uso da nossa validação customizada.
+        -->
+        <form class="form-contato" id="formContato" novalidate>
+
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome completo">
+            <span class="mensagem-erro" id="erroNome"></span>
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="voce@exemplo.com">
+            <span class="mensagem-erro" id="erroEmail"></span>
+          </div>
+
+          <div class="campo">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem"></textarea>
+            <span class="mensagem-erro" id="erroMensagem"></span>
+          </div>
+
+          <button type="submit" class="botao-enviar">Enviar mensagem</button>
+
+          <!-- Mensagem de sucesso exibida após envio simulado -->
+          <p class="mensagem-sucesso" id="mensagemSucesso" hidden>
+            ✓ Mensagem enviada com sucesso! Em breve entrarei em contato.
+          </p>
+        </form>
+
+        <!-- Contatos diretos como alternativa ao formulário -->
+        <div class="contato-direto">
+          <p><strong>E-mail:</strong> micaellequeiroz6@gmail.com</p>
+          <p><strong>Localização:</strong> Manaus, Amazonas</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================= -->
+  <!-- RODAPÉ COM LINKS PARA REDES                    -->
+  <!-- ============================================= -->
+  <footer class="rodape">
+    <div class="container">
+      <p>&copy; 2026 Micaelle de Souza Queiroz. Todos os direitos reservados.</p>
+      <ul class="redes-sociais">
+        <li>
+          <a href="https://www.linkedin.com/in/micaelle-queiroz" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </li>
+        <li>
+          <a href="https://github.com/micaellequeiroz" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Ligação com o JavaScript no final do body para carregar mais rápido -->
+  <script src="js/script.js"></script>
+
+</body>
+
+</html>
